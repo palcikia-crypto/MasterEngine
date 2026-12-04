@@ -1,0 +1,53 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'crypto.palcikia.masterengine'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "crypto.palcikia.masterengine"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += ["$buildDir/generated-web/www"]
+        }
+    }
+}
+
+def WEB_ASSETS = ['index.html', 'app.js', 'js-engine.js', 'engine-worker.js', 'manifest.webmanifest', 'sw.js', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png']
+
+tasks.register('syncWebAssets', Copy) {
+    from(rootDir.parentFile) {
+        include WEB_ASSETS
+    }
+    into layout.buildDirectory.dir('generated-web/www')
+}
+
+android.applicationVariants.all { variant ->
+    variant.mergeAssetsProvider.configure {
+        dependsOn tasks.named('syncWebAssets')
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

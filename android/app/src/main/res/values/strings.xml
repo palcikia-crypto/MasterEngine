@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MasterEngine</string>
+    <string name="pick_audio">Выберите аудиофайл</string>
+    <string name="saved_to">Сохранено в Загрузки: %1$s</string>
+    <string name="save_failed">Не удалось сохранить файл</string>
+</resources>
